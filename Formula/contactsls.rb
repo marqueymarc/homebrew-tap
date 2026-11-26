@@ -1,8 +1,8 @@
 class Contactsls < Formula
   desc "Read-only viewer for local macOS Contacts"
   homepage "https://github.com/marqueymarc/contactsls"
-  url "https://github.com/marqueymarc/contactsls/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "a5bc67fc6c23344a7ffd8887dcabd27c06c427cfb27695579428a37ee178241b"
+  url "https://github.com/marqueymarc/contactsls/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "07ee0842e5c64797cb706d8ffbf3aff2ed43d9d25ecf4d8438f5c581aea149ab"
   license "MIT"
 
   depends_on "swift" => :build
