@@ -6,7 +6,9 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -17,8 +19,18 @@ FORMULA = Path(__file__).parents[1] / "Formula" / "contactsls.rb"
 
 def download(url: str) -> bytes:
     request = Request(url, headers={"Accept": "application/vnd.github+json"})
-    with urlopen(request, timeout=60) as response:
-        return response.read()
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return response.read()
+        except HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 3:
+                raise
+        time.sleep(2 ** attempt)
+    raise RuntimeError("Download retries exhausted")
 
 
 def latest_release() -> tuple[str, str]:
