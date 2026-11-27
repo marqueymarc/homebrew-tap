@@ -60,8 +60,10 @@ def write_formula(tag: str, checksum: str) -> None:
 
   def install
     system "swiftc", "-framework", "CoreLocation", "helpers/reverse-geocode.swift", "-o", "reverse-geocode"
+    system "swiftc", "-framework", "Contacts", "helpers/active-sources.swift", "-o", "active-sources"
     bin.install "contactsls"
     libexec.install "reverse-geocode"
+    libexec.install "active-sources"
     zsh_completion.install "completions/_contactsls"
   end
 
