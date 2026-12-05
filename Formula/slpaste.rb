@@ -1,10 +1,9 @@
 class Slpaste < Formula
-  desc "pbpaste for your current macOS text selection (AX-first, non-destructive, launcher-aware)"
+  desc "Selection paste CLI for macOS (pbpaste for highlighted text)"
   homepage "https://github.com/marqueymarc/slpaste"
   url "https://github.com/marqueymarc/slpaste/releases/download/v0.1.0/slpaste-0.1.0-macos-universal.tar.gz"
   sha256 "d4846c04eae77518e6ba4ae2d009ea81f873716968b417b8983c36ec0c1a4dd6"
   license "MIT"
-  version "0.1.0"
 
   depends_on :macos
 
